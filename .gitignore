@@ -1,5 +1,3 @@
 __pycache__/
 *.db
 .venv/
-database1.py
-db_test.py

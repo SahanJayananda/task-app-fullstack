@@ -69,12 +69,16 @@
 #     tasks[task_id - 1] = updated_task
 #     return {"message": "Task updated", "task": updated_task}
 
+from pathlib import Path
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from sqlalchemy import create_engine, Column, Integer, String, Boolean
 from sqlalchemy.orm import declarative_base, sessionmaker
+from fastapi.middleware.cors import CORSMiddleware
 
-engine = create_engine('sqlite:///app.db')
+DATABASE_PATH = Path(__file__).with_name("app.db")
+engine = create_engine(f"sqlite:///{DATABASE_PATH}")
 Base = declarative_base()
 SessionLocal = sessionmaker(bind=engine)
 
@@ -91,6 +95,13 @@ class Task(BaseModel):
     done: bool = False
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],      # allow any origin (fine for learning)
+    allow_methods=["*"],      # allow all HTTP methods (GET, POST, etc.)
+    allow_headers=["*"],
+)
 
 @app.post("/tasks")
 def create_task(task: Task):

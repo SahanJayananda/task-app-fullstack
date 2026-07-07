@@ -1,0 +1,124 @@
+/* In style.css, add a few rules and watch them take effect:
+
+Make your <h1> a color you like and center it (text-align: center;).
+Give the page a background color — style the body selector with a background-color.
+Change the font-size or color of your <p> paragraphs. */
+
+h1 {
+    color: #3498db; /* Change this to your preferred color */
+    text-align: center;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    max-width: 600px;         /* app won't get wider than this */
+    margin: 40px auto;        /* auto left/right = centered on the page */
+    padding: 0 20px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.add-section {
+    display: flex;            /* input + button side by side (flexbox!) */
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#task-input {
+    flex: 1;                 /* input grows to fill the space */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#add-btn {
+    padding: 10px 20px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;         /* shows a hand pointer on hover */
+}
+
+#task-list {
+    list-style: none;        /* removes the default bullet dots */
+    padding: 0;
+}
+
+#task-list li {
+    display: flex;
+    justify-content: space-between;  /* text on left, buttons on right */
+    align-items: center;             /* vertically centered */
+    background-color: white;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);   /* subtle shadow for depth */
+}
+
+#task-list button {
+    margin-left: 8px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+p {
+    font-size: 16px; /* Change this to your preferred font size */
+    color: #2c3e50; /* Change this to your preferred text color */
+}
+
+a {
+    color: #e74c3c; /* Change this to your preferred link color */
+    text-decoration: none; /* Remove underline from links */
+}
+
+/* In your HTML, wrap something in a <div> and give it a class so you can target it — e.g. <div class="box">...</div> (put a heading and a paragraph inside it). (Don't worry about how class works yet — that's literally the next lesson. For now just copy this pattern so you have something to style.)
+In your style.css, write a .box { } rule. Give it a background-color, a border, some padding, and a margin.
+Save, refresh, and experiment: change the padding to 40px and watch the content push away from the border. Change the margin and watch the whole box move. Set padding to 0 then 50px and see the difference. */
+                    
+.box {
+    background-color: #ffffff; /* Change this to your preferred background color */
+    border: 1px solid #cccccc; /* Change this to your preferred border color */
+    padding: 20px; /* Change this to your preferred padding */
+    margin: 20px; /* Change this to your preferred margin */
+}
+
+/* In your existing page:
+
+Add a class to two different elements — e.g. put class="highlight" on two of your <li> list items — then write a .highlight { } rule (a color and font-weight: bold;) and watch both get styled. That proves a class is reusable.
+Add an id to your main heading — id="main-title" on your <h1> — then write a #main-title { } rule to style just it. That proves an id targets one element. */
+
+.highlight {
+    color: #e74c3c; /* Change this to your preferred highlight color */
+    font-weight: bold;
+}
+
+#main-title {
+    font-size: 36px; /* Change this to your preferred font size */
+    text-align: center;
+    font-family: 'Arial', sans-serif; /* Change this to your preferred font family */
+    color: #021827; /* Change this to your preferred color */
+}
+
+/* In your HTML, make a container <div class="row"> with three child <div class="card"> boxes inside (put a little text in each).
+In your CSS, give .card a border, some padding, and a background-color so you can see each box clearly.
+Then style .row with display: flex; and gap: 20px;. Save and refresh — your three cards should now sit side by side in a row instead of stacked.
+Experiment: try justify-content: center;, then space-between;, then remove display: flex; entirely and watch them collapse back to vertical stacking. */
+
+.row {
+    display: flex;
+    gap: 20px; /* Change this to your preferred gap size */
+    justify-content: center; /* Change this to your preferred justification */
+    background-color: #521212; /* Change this to your preferred background color */
+    padding: 20px; /* Add padding to the row */
+}
+
+.card {
+    border: 1px solid #1d0d0d; /* Change this to your preferred border color */
+    padding: 20px; /* Change this to your preferred padding */
+    background-color: #b69595; /* Change this to your preferred background color */
+    flex: 1; /* Allow cards to grow and shrink equally */
+    text-align: center; /* Center text inside the card */
+}

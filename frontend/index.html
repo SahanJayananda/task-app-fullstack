@@ -1,0 +1,173 @@
+<!-- Build a page with: a main heading (<h1>) with your name, a paragraph (<p>) about your goal of becoming an AI Engineer, and a short list of things you've learned. For the list, use this pattern — <ul> (unordered list) wrapping <li> (list items): -->
+
+<!-- Add to your index.html:
+
+A link (<a>) to your real GitHub profile or your task-api repo.
+A <div> containing an <h2> heading like "My Projects" and a <p> describing your Task API project (the real one you built and pushed).
+(Optional) if you have any image file, try an <img> — otherwise skip it, no problem. -->
+
+<!-- Create a style.css file in the same folder as your index.html.
+Link it in your HTML <head> with the <link> tag above.
+Save both files and refresh the browser. -->
+
+<!-- Add a <script> tag near the end of your <body>.
+Inside it: declare a couple of variables (let / const), console.log a greeting, and write a small greet function like above, then console.log the result of calling it.
+Save, refresh, open the console (F12 → Console), and look at the output. -->
+
+<!-- Declare a few const variables: your name, your goal, and a number (like a count of projects).
+Declare one let variable and reassign it, to feel the difference (let count = 1; count = 2;).
+Use a template literal (backticks + ${ }) to console.log a full sentence using your variables — e.g. `My name is ${name} and I have built ${projects} projects.`
+Save, refresh, check the console. -->
+
+<!-- Make an array of a few of your real skills. Log the first one, log its .length, and .push() a new skill onto it.
+Loop the array with for...of and console.log each skill.
+Make an object describing yourself (name, goal, a number). Log two of its values — once with dot notation (person.name) and once with bracket notation (person["name"]).
+Save, refresh, check the console. -->
+
+<!-- In your HTML <body>, add a button: <button id="myBtn">Click me</button>. (Make sure your <h1> still has id="main-title" from before.)
+In your <script>: select the button and the heading with getElementById, then addEventListener("click", ...) so that clicking the button changes the heading's .textContent to a new message.
+(Bonus) also console.log something inside the click function, so you see it fire in the console too.
+Save, refresh, and click your button — watch the heading change. -->
+
+<!-- Add <ul id="task-list"></ul> somewhere in your HTML body (maybe under a <h2>My Tasks</h2>).
+Update loadTasks to grab that list and fill it by looping the tasks, as above.
+Make sure your FastAPI is running, then save and refresh the page. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <!-- <title>My AI Engineer Journey</title> -->
+</head>
+<body>
+    <!-- <h1 id="main-title">Sahan Jayananda</h1> -->
+    <h2>My Tasks</h2>
+    <ul id="task-list"></ul>
+    <!-- <button id="myBtn">Click me</button> -->
+    <input type="text" id="new-task" placeholder="New task">
+    <button id="add-task">Add Task</button>
+    <!-- <p>My goal is to become an AI Engineer.</p>
+    <ul class="highlight">
+        <li>Learned Python programming</li>
+        <li>Studied machine learning algorithms</li>
+        <li>Explored neural networks</li>
+    </ul> -->
+    <!-- <ul class="highlight">
+        <li>Networking basics</li>
+        <li>Data structures and algorithms</li>
+        <li>Version control with Git</li>
+    </ul>
+    <a href="https://github.com/SahanJayananda">My GitHub Profile</a> -->
+    <!-- <div class="box">
+        <h2>My Projects</h2>
+        <p>One of my projects is the Task API, which I built and pushed to my GitHub repository.</p>
+    </div>
+    <div class="row">
+        <div class="card">
+            <h3>Project 1</h3>
+            <p>Description of Project 1.</p>
+        </div>
+        <div class="card">
+            <h3>Project 2</h3>
+            <p>Description of Project 2.</p>
+        </div>
+        <div class="card">
+            <h3>Project 3</h3>
+            <p>Description of Project 3.</p>
+        </div>
+    </div> -->
+    <script>
+        
+        // const name = "Sahan";
+        // let goal = "AI Engineer";
+        // console.log("Hello, " + name + "!");
+
+        // function greet(person, ambition) {
+        //     return `Hello, ${person}! Your goal is to become an ${ambition}.`;
+        // }
+
+        // console.log(greet(name, goal));
+
+        // let projectCount = 1;
+        // projectCount = 2;
+        // console.log(`My name is ${name} and I have built ${projectCount} projects.`);
+
+        // const skills = ["Python", "Machine Learning", "Neural Networks"];
+        // console.log(skills[0]);
+        // console.log(skills.length);
+        // skills.push("Data Analysis");
+        // for (const skill of skills) {
+        //     console.log(skill);
+        // }
+
+        // const person = {
+        //     name: "Sahan",
+        //     goal: "AI Engineer",
+        //     projects: 2
+        // };
+        // console.log(person.name);
+        // console.log(person["goal"]);
+
+        // document.getElementById("myBtn").addEventListener("click", function() {
+        //     document.getElementById("main-title").textContent = "You clicked the button!";
+        //     console.log("Button was clicked!");
+        // });
+        
+    // async function loadData() {
+    //     const response = await fetch("http://127.0.0.1:8000/tasks");
+    //     const data = await response.json();
+    //     console.log(data);
+
+    //     const taskList = document.getElementById("task-list");
+    //     taskList.innerHTML = "";
+
+    //     if (!response.ok) {
+    //         taskList.innerHTML = `<li>${data.detail || "Failed to load tasks"}</li>`;
+    //         return;
+    //     }
+
+    //     for (const task of data.tasks) {
+    //         taskList.innerHTML += `<li>${task.text} - ${task.done ? "Done" : "Not Done"}
+    //         <button onclick="deleteTask(${task.id})">Delete</button> 
+    //         </li>`;
+    //     }
+    //    }
+    //    loadData();
+
+    // async function addTask() {
+    //     const input = document.getElementById("new-task");
+    //     const text = input.value.trim();
+
+    //     if (!text) {
+    //         return;
+    //     }
+
+    //     const response = await fetch("http://127.0.0.1:8000/tasks", {
+    //         method: "POST",
+    //         headers: {
+    //             "Content-Type": "application/json"
+    //         },
+    //         body: JSON.stringify({ "text": text, "done": false })
+    //     });
+
+    //     if (!response.ok) {
+    //         alert("Failed to add task. Make sure FastAPI server is running.");
+    //         return;
+    //     }
+
+    //     input.value = "";
+    //     loadData();
+    // }
+    // document.getElementById("add-task").addEventListener("click", addTask);
+
+    // async function deleteTask(id) {
+    //     await fetch(`http://127.0.0.1:8000/tasks/${id}`, {
+    //         method: "DELETE"
+    //     });
+    //     loadData();
+    // }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
